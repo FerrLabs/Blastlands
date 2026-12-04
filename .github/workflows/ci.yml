@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
 
 # One run per branch. A pull request pushed three times in a minute used to leave three
@@ -58,3 +58,29 @@ jobs:
       enable-typos: false
       enable-deny: false
     secrets: inherit
+
+  title:
+    name: PR title
+    if: github.event_name == 'pull_request'
+    permissions:
+      pull-requests: read
+    uses: FerrLabs/.github/.github/workflows/reusable-pr-title.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
+
+  security:
+    name: Secrets + CVE
+    permissions:
+      contents: read
+      security-events: write
+    uses: FerrLabs/.github/.github/workflows/reusable-security-scan.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
+    secrets: inherit
+
+  all-passed:
+    name: All passed
+    if: always()
+    needs: [core, lobby, title, security]
+    permissions: {}
+    uses: FerrLabs/.github/.github/workflows/reusable-all-passed.yml@07161dd70bbe4e29afcb52015c65154751e133be # main
+    with:
+      needs: ${{ toJSON(needs) }}
+      must-run: ${{ github.event_name == 'pull_request' && 'title' || '' }}
+      allow-skipped: ${{ github.event_name == 'pull_request' && '' || 'title' }}
