@@ -83,4 +83,4 @@ jobs:
     with:
       needs: ${{ toJSON(needs) }}
       must-run: ${{ github.event_name == 'pull_request' && 'title' || '' }}
-      allow-skipped: ${{ github.event_name == 'pull_request' && '' || 'title' }}
+      allow-skipped: ${{ github.event_name != 'pull_request' && 'title' || '' }}
