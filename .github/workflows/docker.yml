@@ -40,7 +40,7 @@ jobs:
       id-token: write
       attestations: write
       security-events: write
-    uses: FerrLabs/.github/.github/workflows/reusable-docker-build.yml@26abbaa1e77ff29f4cc9c642fa49fbec67f91c15 # main
+    uses: FerrLabs/.github/.github/workflows/reusable-docker-build.yml@bf6ccfa536e55595cb8aff190f296802379e430c # main
     with:
       image-name: ghcr.io/ferrlabs/blastlands/lobby
       tag: ${{ needs.version.outputs.value }}
